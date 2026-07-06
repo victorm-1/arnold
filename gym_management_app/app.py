@@ -165,10 +165,10 @@ def main():
     st.sidebar.title("🏋️ Arnold Gym")
     if st.sidebar.button("📊 Dashboard", use_container_width=True):
         st.session_state.page = "Dashboard"
-        st.experimental_rerun()
+        st.rerun()
     if st.sidebar.button("👥 Clientes", use_container_width=True):
         st.session_state.page = "Clientes"
-        st.experimental_rerun()
+        st.rerun()
 
     page = st.session_state.page
 
@@ -240,7 +240,7 @@ def show_clients():
                 conn.commit()
                 conn.close()
                 st.success(f"✅ {name} {surname} agregado correctamente")
-                st.experimental_rerun()
+                st.rerun()
             else:
                 st.warning("⚠️ Nombre y apellido son obligatorios")
 
@@ -274,7 +274,7 @@ def show_clients():
                                            (client["id"], client["fee_value"] or 0, date.today().strftime("%Y-%m")))
                             conn.commit()
                             conn.close()
-                            st.experimental_rerun()
+                            st.rerun()
                         else:
                             st.warning("Ya cobró este mes")
                             conn.close()
@@ -282,7 +282,7 @@ def show_clients():
                 if st.button("✏️ Editar", key=f"edit_h_{client['id']}", use_container_width=True):
                     st.session_state.editing = client["id"]
                     st.session_state.history = None
-                    st.experimental_rerun()
+                    st.rerun()
             with btn3:
                 if st.button("🗑️ Eliminar", key=f"del_h_{client['id']}", use_container_width=True):
                     conn = get_connection()
@@ -292,7 +292,7 @@ def show_clients():
                     conn.commit()
                     conn.close()
                     st.session_state.history = None
-                    st.experimental_rerun()
+                    st.rerun()
 
             st.markdown("---")
             st.subheader("📄 Historial de Pagos")
@@ -311,7 +311,7 @@ def show_clients():
 
             if st.button("⬅️ Volver a la lista"):
                 st.session_state.history = None
-                st.experimental_rerun()
+                st.rerun()
         elif st.session_state.get("editing") == client["id"]:
             st.subheader(f"✏️ Editando: {client['name']} {client['surname']}")
             with st.form(f"edit_{client['id']}"):
@@ -334,11 +334,11 @@ def show_clients():
                         conn.commit()
                         conn.close()
                         st.session_state.editing = None
-                        st.experimental_rerun()
+                        st.rerun()
                 with fc2:
                     if st.form_submit_button("❌ Cancelar"):
                         st.session_state.editing = None
-                        st.experimental_rerun()
+                        st.rerun()
         else:
             pay_btn = ""
             if status != "PAGADO":
@@ -347,7 +347,7 @@ def show_clients():
 
             if st.button(f"{status_icon} {client['name']} {client['surname']} — DNI: {client['dni'] or '-'} — Tel: {client['phone'] or '-'} — Dir: {client['address'] or '-'} — ${client['fee_value'] or 0:g}/mes — {status}", key=f"name_{client['id']}", use_container_width=True):
                 st.session_state.history = client["id"]
-                st.experimental_rerun()
+                st.rerun()
 
 
 if __name__ == "__main__":
